@@ -1,8 +1,10 @@
-apiVersion: apps/v1
 kind: Deployment
+apiVersion: apps/v1
+
 metadata:
   name: backend-deployment
   namespace: chat-app
+
 spec:
   replicas: 1
   selector:
@@ -12,13 +14,13 @@ spec:
     metadata:
       name: backend-pod
       namespace: chat-app
-      labels: 
+      labels:
         app: backend
     spec:
       containers:
       - name: chatapp-backend
-        image: trainwithshubham/chatapp-backend:latest
-        ports:
+        image: sam2630/chat-app-backend:latest
+        ports: 
         - containerPort: 5001
         env:
         - name: NODE_ENV
@@ -28,7 +30,8 @@ spec:
         - name: JWT_SECRET
           valueFrom:
             secretKeyRef:
-              name: chatapp-secrets
-              key: jwt 
+              name: chat-app-secret
+              key: jwt
         - name: PORT
           value: "5001"
+        

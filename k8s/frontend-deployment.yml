@@ -1,8 +1,10 @@
-apiVersion: apps/v1
 kind: Deployment
+apiVersion: apps/v1
+
 metadata:
   name: frontend-deployment
   namespace: chat-app
+
 spec:
   replicas: 1
   selector:
@@ -12,18 +14,15 @@ spec:
     metadata:
       name: frontend-pod
       namespace: chat-app
-      labels: 
+      labels:
         app: frontend
     spec:
       containers:
       - name: chatapp-frontend
-        image: trainwithshubham/chatapp-frontend
-        ports:
+        image: sam2630/chat-app-frontend:latest
+        ports: 
         - containerPort: 80
         env:
         - name: NODE_ENV
           value: production
-          
-
-
-
+        
